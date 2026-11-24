@@ -1,8 +1,7 @@
 #pragma once
-#include <Windows.h>
+#include "platform.h"
 #include <thread>
 #include <iostream>
-#include <conio.h>
 #include <cstring>
 #include <time.h>
 #include <fstream>
@@ -482,7 +481,7 @@ int display()
 		
 		if (killed) {
 			int toimp;
-			system("CLS");
+			clearScreen();
 			for (int tomp = ymax + 5; tomp >= 1; tomp--) {
 				for (int timp = 0; timp < xmax; timp++) {
 					toimp = r(0, 2);
@@ -493,7 +492,7 @@ int display()
 			}
 			killed = 0;
 		}
-		system("CLS");
+		clearScreen();
 		if (invats) {
 			txt("VATS", 205);
 		}
@@ -524,7 +523,7 @@ int display()
 
 		if (didPlayerGetInjured) {
 			int toimp;
-			system("CLS");
+			clearScreen();
 			for (int tomp = ymax + 5; tomp >= 1; tomp--) {
 				for (int timp = 0; timp < xmax; timp++) {
 					toimp = r(0, 2);
@@ -535,7 +534,7 @@ int display()
 			}
 			didPlayerGetInjured = 0;
 		}
-		system("CLS");
+		clearScreen();
 
 		if (firing) {
 			//coords for character "BANG"
@@ -1537,17 +1536,17 @@ int sel(string top, int chnum, string exitable, string ch1, string ch2, string c
 		}
 		select[locs] = 196;
 		if (inInventory) {
-			system("CLS");
+			clearScreen();
 			txt(top, 205);
 			invHeader();
 		}
 		else if (inCombat) {
-			system("CLS");
+			clearScreen();
 			txt(top, 205);
 			header();
 		} 
 		else {
-			system("CLS");
+			clearScreen();
 			txt(top, 205);
 		}
 		for (int o = 1; o <= chnum; o++) {
@@ -1696,13 +1695,13 @@ void setDisplaySize()
 {
 	xmaxo = xmax;
 	ymaxo = ymax;
-	system("CLS");
+	clearScreen();
 	txt("CHOOSE EVEN NUMBER FOR X",205);
 	sym(10, 1);
 	cout << "CURRENT: " << xmax << "*" << ymax;
 	sym(10, 1);
 	cin >> xmax;
-	system("CLS");
+	clearScreen();
 	txt("CHOOSE EVEN NUMBER FOR Y", 205);
 	sym(10, 1);
 	cout << "CURRENT: " << xmax << "*" << ymax;
@@ -1716,7 +1715,7 @@ void teleport()
 {
 	int temp1;
 	int temp2;
-	system("CLS");
+	clearScreen();
 	txt("TELEPORT", 205);
 	sym(10, 1);
 	cout << "CURRENT: " << mc.x << "," << mc.y;
@@ -1731,7 +1730,7 @@ void teleport()
 }
 /*void createCharacter()
 {
-	system("CLS");
+	clearScreen();
 	txt("CREATE CHARACTER", 205);
 	cout << "FIRST NAME: ";
 	cin >> mc.fName;
@@ -1745,7 +1744,7 @@ void teleport()
 	sel(toppart, 2, "NO", "PICK SKILLS", "RANDOM SKILLS");
 	if (chpicked == 1) {
 		flag = 0;
-		system("CLS");
+		clearScreen();
 		cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 		sym(10, 2);
 		cout << "FOR OPTIMAL PLAYING EXPERIENCE KEEP LEVELS UNDER 20";
@@ -1768,14 +1767,14 @@ void teleport()
 	else if (chpicked == 2) {
 		flag = 0;
 		for (int i = 1; i <= 20; i++) {
-			system("CLS");
+			clearScreen();
 			cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 			sym(10, 2);
 			mc.strength = rand() % 100;
 			cout << "STRENGTH: " << mc.strength;
 		}
 		for (int i = 1; i <= 20; i++) {
-			system("CLS");
+			clearScreen();
 			cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 			sym(10, 2);
 			mc.dexterity = rand() % 100;
@@ -1784,7 +1783,7 @@ void teleport()
 			cout << "DEXTERITY: " << mc.dexterity;
 		}
 		for (int i = 1; i <= 20; i++) {
-			system("CLS");
+			clearScreen();
 			cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 			sym(10, 2);
 			mc.intelligence = rand() % 100;
@@ -1795,7 +1794,7 @@ void teleport()
 			cout << "INTELLIGENCE: " << mc.intelligence;
 		}
 		for (int i = 1; i <= 20; i++) {
-			system("CLS");
+			clearScreen();
 			cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 			sym(10, 2);
 			mc.wisdom = rand() % 100;
@@ -1808,7 +1807,7 @@ void teleport()
 			cout << "WISDOM: " << mc.wisdom;
 		}
 		for (int i = 1; i <= 20; i++) {
-			system("CLS");
+			clearScreen();
 			cout << mc.fName << " '" << mc.nName << "' " << mc.lName;
 			sym(10, 2);
 			mc.charisma = rand() % 100;
@@ -1831,7 +1830,7 @@ void teleport()
 }
 void viewCharacter() 
 {
-	system("CLS");
+	clearScreen();
 	txt("CHARACTER", 205);
 	sym(10, 1);
 	cout << mc.fName << " '" << mc.nName << "' "  << mc.lName;
@@ -1852,7 +1851,7 @@ void viewCharacter()
 }*/
 void saveGame()
 {
-	system("CLS");
+	clearScreen();
 	txt("SAVING", 205);
 	sym(10, 2);
 	save();
@@ -1862,7 +1861,7 @@ void saveGame()
 }
 void loadGame()
 {
-	system("CLS");
+	clearScreen();
 	txt("LOADING", 205);
 	sym(10, 2);
 	load();
@@ -1872,7 +1871,7 @@ void loadGame()
 }
 void controls()
 {
-	system("CLS");
+	clearScreen();
 	txt("CONTROLS", 205);
 	sym(10, 2);
 }
@@ -2013,7 +2012,7 @@ int kp(const char* key)
 int sym(int i, int o) 
 {
 	for (int tempv = 1; tempv <= o; tempv++) {
-		cout << char(i);
+		putSym(i);
 	}
 	return(0);
 }
@@ -2430,7 +2429,7 @@ void musicPlayer() //play music
 }
 void deathlol()
 {
-	system("CLS");
+	clearScreen();
 	sym(10, 14);
 	tx("YOU DIED");
 	sym(10, 15);
