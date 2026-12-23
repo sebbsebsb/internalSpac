@@ -16,6 +16,7 @@
 
 int main() 
 {
+	useGameFolder();
 	srand(time(NULL));
 	init();
 	return 0;

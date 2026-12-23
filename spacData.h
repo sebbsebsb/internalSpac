@@ -381,6 +381,7 @@ int init()
 	sym(10, (ymax / 2) - 2);
 	sym(219, xmax * 2);
 	*/
+	fitWindow(xmax * 2, ymax + 8); //each tile is 2 wide, 8 extra rows for the text under the map
 	loadScreen();
 	//ans = _getch();
 	Beep(440, 500); //beginning loading tone5
@@ -862,7 +863,7 @@ void loadScreen()
 	std::ifstream f(esbbbb);
 
 	if (f.is_open())
-		std::cout << f.rdbuf();
+		std::cout << f.rdbuf() << std::flush; //flush so it is all on screen before the beeps
 	
 
 }
@@ -1710,6 +1711,7 @@ void setDisplaySize()
 	x -= ((xmax - xmaxo) / 2);
 	y -= ((ymax - ymaxo) / 2);
 	drange = xmax + ymax + 100;
+	fitWindow(xmax * 2, ymax + 8);
 }
 void teleport() 
 {

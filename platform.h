@@ -12,6 +12,8 @@
 
 inline void clearScreen() { system("CLS"); }
 inline void putSym(int c) { std::cout << char(c); }
+inline void useGameFolder() {} // Visual Studio / Explorer already start in the right folder
+inline void fitWindow(int, int) {} // Windows console is left at its own size
 
 #else // ---------------------------------------------------------------- POSIX
 
@@ -22,6 +24,11 @@ inline void putSym(int c) { std::cout << char(c); }
 #include <termios.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <sys/ioctl.h>
+#ifdef __APPLE__
+#include <climits>
+#include <mach-o/dyld.h>
+#endif
 
 typedef void* HANDLE;
 #define STD_OUTPUT_HANDLE ((unsigned long)-11)
@@ -70,6 +77,44 @@ inline int PlaySound(const char* file, void*, unsigned long)
 	if (!file || stat(file, &st) != 0) return 0;
 	std::string cmd = std::string("afplay '") + file + "' >/dev/null 2>&1 &";
 	return system(cmd.c_str()) == 0;
+}
+
+// Finder starts double-clicked programs in the home folder, so switch to the
+// folder the game is in; otherwise load*.txt, saves and sounds are not found.
+inline void useGameFolder()
+{
+	std::string path;
+#ifdef __APPLE__
+	char raw[PATH_MAX];
+	uint32_t size = sizeof(raw);
+	if (_NSGetExecutablePath(raw, &size) != 0) return;
+	path = raw;
+#else
+	char raw[4096];
+	ssize_t len = readlink("/proc/self/exe", raw, sizeof(raw));
+	if (len <= 0) return;
+	path.assign(raw, len);
+#endif
+	if (char* real = realpath(path.c_str(), nullptr)) {
+		path = real;
+		free(real);
+	}
+	size_t slash = path.rfind('/');
+	if (slash == std::string::npos || chdir(path.substr(0, slash + 1).c_str()) != 0)
+		std::cerr << "Could not switch to the game folder" << std::endl;
+}
+
+// Grows the terminal window to at least cols x rows. Never shrinks a window
+// that is already big enough. Terminals that don't support this ignore it.
+inline void fitWindow(int cols, int rows)
+{
+	winsize now;
+	if (!isatty(STDOUT_FILENO) || ioctl(STDOUT_FILENO, TIOCGWINSZ, &now) != 0) return;
+	if (now.ws_col >= cols && now.ws_row >= rows) return;
+	if (now.ws_col > cols) cols = now.ws_col;
+	if (now.ws_row > rows) rows = now.ws_row;
+	std::cout << "\033[8;" << rows << ";" << cols << "t" << std::flush;
+	Sleep(100); // give the window a moment to resize before drawing
 }
 
 inline void clearScreen() { std::cout << "\033[2J\033[H" << std::flush; }
